@@ -322,8 +322,8 @@ footer{border-top:1px solid #f6ecda1f;padding-block:26px max(26px,env(safe-area-
 }
 
 .item .tile{position:relative;overflow:hidden}
-.item .tile img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.item .tile.has img{display:block}.item .tile.has svg{display:none}
+.item .tile img{display:block;opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.item .tile.has img{opacity:1}.item .tile.has svg{display:none}
 .item:hover .tile.has img{transform:scale(1.06)}
 .info a{color:var(--amber);text-underline-offset:3px;overflow-wrap:anywhere}
 .info p{overflow-wrap:anywhere}
