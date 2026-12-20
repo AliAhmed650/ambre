@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ambré coffee atelier</title>
+<meta name="description" content="Ambré is a cinematic one-page website for a small-batch coffee atelier: scroll-driven scenes, a live menu and an order drawer.">
+<meta name="theme-color" content="#e9d4ac">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ambré coffee atelier">
+<meta property="og:image" content="https://aliahmed650.github.io/ambre/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Small batch, slow coffee. A cinematic website where every section is its own film.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9d4ac'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='13' fill='%235a3320' transform='rotate(-24 32 32)'/%3E%3Cpath d='M16 40 C28 30 38 26 50 18' stroke='%23241008' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+
+<!-- shared SVG definitions and icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gIceLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a26"/><stop offset=".45" stop-color="#c58d5c"/><stop offset="1" stop-color="#f0dcb9"/></linearGradient>
+    <linearGradient id="gCone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2f20"/><stop offset=".5" stop-color="#2a180f"/><stop offset="1" stop-color="#150a05"/></linearGradient>
+  </defs>
+  <symbol id="i-cup" viewBox="0 0 120 120">
+    <ellipse cx="58" cy="66" rx="48" ry="46" fill="#3a2410" opacity=".14"/>
+    <circle cx="58" cy="60" r="47" fill="#f4eadb"/><circle cx="58" cy="60" r="38" fill="#e7dac5"/>
+    <circle cx="58" cy="60" r="33" fill="#b86e30"/>
+    <path d="M58 84 C41 77 33 62 40 53 C47 45 58 51 58 55 C58 51 69 45 76 53 C83 62 75 77 58 84Z" fill="#fbf1de"/>
+    <rect x="98" y="52" width="18" height="14" rx="7" fill="#f4eadb"/>
+  </symbol>
+  <symbol id="i-glass" viewBox="0 0 120 120">
+    <path d="M36 12 H84 L79 106 Q79 112 72 112 H48 Q41 112 41 106 Z" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M39.5 40 H80.5 L79 106 Q79 110 72 110 H48 Q41 110 41 106 Z" fill="url(#gIceLiq)"/>
+    <path d="M42 30 C54 44 40 58 52 72 S46 94 56 104" stroke="#d58b27" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="50" y="46" width="14" height="14" rx="3" fill="#fff" fill-opacity=".5" transform="rotate(14 57 53)"/>
+    <rect x="62" y="64" width="13" height="13" rx="3" fill="#fff" fill-opacity=".45" transform="rotate(-12 68 70)"/>
+  </symbol>
+  <symbol id="i-pastry" viewBox="0 0 120 120">
+    <g transform="translate(0 6)">
+      <g fill="#8a4a1d"><ellipse cx="22" cy="76" rx="11" ry="17" transform="rotate(-62 22 76)"/><ellipse cx="38" cy="58" rx="13" ry="21" transform="rotate(-32 38 58)"/></g>
+      <g fill="#d6953f"><ellipse cx="60" cy="50" rx="14" ry="23"/><ellipse cx="82" cy="58" rx="13" ry="21" transform="rotate(32 82 58)"/><ellipse cx="98" cy="76" rx="11" ry="17" transform="rotate(62 98 76)"/></g>
+      <path d="M32 44 C46 36 60 38 60 38 M62 38 C78 40 88 46 90 50" stroke="#f2c67e" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+    </g>
+  </symbol>
+  <symbol id="i-drip" viewBox="0 0 120 120">
+    <path d="M30 14 H90 L76 52 H44Z" fill="url(#gCone)"/><rect x="40" y="50" width="40" height="6" rx="3" fill="#1a0e07"/>
+    <path d="M47 56 V68 C32 74 28 90 32 108 H88 C92 90 88 74 73 68 V56Z" fill="#fff" fill-opacity=".4" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M31 92 H89 L88 108 H32Z" fill="#3a2010"/>
+  </symbol>
+  <symbol id="i-bean" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="60" rx="46" ry="30" fill="#5a3320" transform="rotate(-24 60 60)"/>
+    <path d="M30 80 C52 62 70 54 92 38" stroke="#241008" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="46" cy="46" rx="16" ry="6" fill="#fff" opacity=".18" transform="rotate(-30 46 46)"/>
+  </symbol>
+</svg>
+
+<div class="curtain" aria-hidden="true"><div><b><span style="animation-delay:.05s">A</span><span style="animation-delay:.12s">M</span><span style="animation-delay:.19s">B</span><span style="animation-delay:.26s">R</span><span style="animation-delay:.33s">É</span></b><small>COFFEE ATELIER</small><i></i></div></div>
+
+<header class="top" id="hdr">
+  <div class="wrap"><div class="in">
+    <a class="brand" href="#top" data-go="top" aria-label="Ambré, back to top"><b>AMBRÉ</b><small>COFFEE ATELIER</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#drip" data-go="drip" data-s="drip">Slow Drip</a>
+      <a href="#iced" data-go="iced" data-s="iced">Iced</a>
+      <a href="#latte" data-go="latte" data-s="latte">Latte</a>
+      <a href="#menu" data-go="menu" data-s="menu">Menu</a>
+      <a href="#bakery" data-go="bakery" data-s="bakery">Bakery</a>
+      <a href="#visit" data-go="visit" data-s="visit">Visit</a>
+    </nav>
+    <div class="hright">
+      <button class="pill" id="openCart" aria-label="Open your order">Your order <span class="cnt" id="cnt">0</span></button>
+      <button class="menubtn" id="openSheet" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div></div>
+</header>
+
+<div class="sheet" id="sheet" aria-label="Navigation">
+  <button class="x" id="closeSheet" aria-label="Close menu">×</button>
+  <a href="#drip" data-go="drip">Slow <em>drip</em></a><a href="#iced" data-go="iced">Iced</a><a href="#latte" data-go="latte">Latte</a><a href="#menu" data-go="menu">Menu</a><a href="#bakery" data-go="bakery">Bakery</a><a href="#visit" data-go="visit">Visit</a>
+</div>
+
+<nav class="rail" id="rail" aria-label="Scene index">
+  <a href="#top" data-go="top" data-s="top" data-l="The bean" aria-label="The bean"></a>
+  <a href="#drip" data-go="drip" data-s="drip" data-l="Slow drip" aria-label="Slow drip"></a>
+  <a href="#iced" data-go="iced" data-s="iced" data-l="Iced" aria-label="Iced"></a>
+  <a href="#latte" data-go="latte" data-s="latte" data-l="Latte" aria-label="Latte"></a>
+  <a href="#menu" data-go="menu" data-s="menu" data-l="Menu" aria-label="Menu"></a>
+  <a href="#bakery" data-go="bakery" data-s="bakery" data-l="Bakery" aria-label="Bakery"></a>
+  <a href="#visit" data-go="visit" data-s="visit" data-l="Visit" aria-label="Visit"></a>
+</nav>
+
+<main>
+<!-- ============ 00 HERO: THE BEAN ============ -->
+<section class="scene hero" id="top" data-live data-tone="light" style="--h:250vh">
+  <div class="stage"><div class="wrap hero-in">
+    <h1 class="logo">AMBRÉ</h1>
+    <div class="bean">
+      <span class="tag" id="tag">Coffee Atelier</span>
+      <svg class="art" id="beanSvg" viewBox="0 0 600 380" role="img" aria-label="A coffee bean that splits in two as you scroll">
+        <defs>
+          <path id="beanP" d="M45,195 C45,105 150,52 300,50 C450,52 555,105 555,195 C555,285 450,338 300,340 C150,338 45,285 45,195Z"/>
+          <clipPath id="beanClip"><use href="#beanP"/></clipPath>
+          <radialGradient id="gB" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#b57c52"/><stop offset=".28" stop-color="#7a4829"/><stop offset=".7" stop-color="#3b2110"/><stop offset="1" stop-color="#1b0e06"/></radialGradient>
+          <radialGradient id="gRim" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#d98a3a" stop-opacity="0"/><stop offset="1" stop-color="#e59a45" stop-opacity=".55"/></radialGradient>
+          <clipPath id="cL"><rect x="-200" y="-100" width="500" height="600"/></clipPath>
+          <clipPath id="cR"><rect x="300" y="-100" width="500" height="600"/></clipPath>
+          <clipPath id="fL"><rect id="fLr" x="300" y="0" width="0" height="380"/></clipPath>
+          <clipPath id="fR"><rect id="fRr" x="300" y="0" width="0" height="380"/></clipPath>
+          <linearGradient id="gFL" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="222" y2="0"><stop offset="0" stop-color="#f0be7e"/><stop offset=".35" stop-color="#b67239"/><stop offset="1" stop-color="#6b3c1d" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gFR" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="378" y2="0"><stop offset="0" stop-color="#f0be7e"/><stop offset=".35" stop-color="#b67239"/><stop offset="1" stop-color="#6b3c1d" stop-opacity="0"/></linearGradient>
+          <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .02  0 0 0 0 0  0 0 0 1.1 -.45"/></filter>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+          <filter id="soft2" x="-50%" y="-5%" width="200%" height="110%"><feGaussianBlur stdDeviation="3.5"/></filter>
+          <filter id="shadowB" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+          <g id="beanArt">
+            <use href="#beanP" fill="url(#gB)"/>
+            <g clip-path="url(#beanClip)">
+              <rect x="0" y="0" width="600" height="380" filter="url(#grain)" opacity=".75"/>
+              <ellipse cx="190" cy="112" rx="130" ry="30" fill="#fff" opacity=".28" filter="url(#soft)" transform="rotate(-10 190 112)"/>
+              <ellipse cx="430" cy="118" rx="70" ry="14" fill="#fff" opacity=".14" filter="url(#soft)" transform="rotate(8 430 118)"/>
+              <ellipse cx="380" cy="300" rx="150" ry="22" fill="#e08a30" opacity=".22" filter="url(#soft)"/>
+            </g>
+            <use href="#beanP" fill="url(#gRim)"/>
+          </g>
+        </defs>
+        <ellipse cx="300" cy="352" rx="220" ry="14" fill="#4a2a10" opacity=".35" filter="url(#shadowB)" id="beanShadow"/>
+        <g id="beanG">
+          <g id="hL"><g clip-path="url(#cL)"><use href="#beanArt"/><g clip-path="url(#beanClip)"><g clip-path="url(#fL)"><use href="#beanP" fill="url(#gFL)"/></g></g></g>
+            <path id="glowL" d="M300 56 V334" stroke="#ffb457" stroke-width="5" opacity="0" filter="url(#soft2)"/></g>
+          <g id="hR"><g clip-path="url(#cR)"><use href="#beanArt"/><g clip-path="url(#beanClip)"><g clip-path="url(#fR)"><use href="#beanP" fill="url(#gFR)"/></g></g></g>
+            <path id="glowR" d="M300 56 V334" stroke="#ffb457" stroke-width="5" opacity="0" filter="url(#soft2)"/></g>
+          <path id="crease" d="M300 54 C296 130 306 250 300 336" stroke="#150a04" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/>
+          <path d="M300 54 C296 130 306 250 300 336" stroke="#c98a55" stroke-width="1.2" fill="none" opacity=".35" transform="translate(2.5 0)" id="crease2"/>
+        </g>
+        <g id="crumbs"></g>
+      </svg>
+    </div>
+    <div class="herofoot">
+      <div class="copy">
+        <p class="meta">Est. 2026 · Small batch</p>
+        <p>Every cup starts as a single bean, roasted slow and poured by hand. Nothing rushed, nothing extra.</p>
+        <div class="acts"><a class="btn" href="#menu" data-go="menu">Explore the menu <span aria-hidden="true">→</span></a><a class="btn ghost" href="#visit" data-go="visit">Visit us</a></div>
+      </div>
+      <div class="hint">Scroll to break the bean</div>
+      <button class="badge" data-go="drip" aria-label="Scroll to the slow drip">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circ">Scroll · Pour · Sip · Repeat · Scroll · Pour ·</textPath></text></svg>
+        <span class="pl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5 10 6 3 10.5Z" fill="#f6ecda"/></svg></span>
+      </button>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 01 SLOW DRIP ============ -->
+<section class="scene drip" id="drip" data-live data-tone="dark" style="--h:330vh">
+  <div class="stage"><div class="wrap split">
+    <div>
+      <p class="eyebrow"><i>01</i> Slow drip</p>
+      <h2 class="h2">Drop by drop,<br><em>with us.</em></h2>
+      <p class="lede">Every V60 is brewed to order: 15 g of Ethiopia Guji, 92° water, three unhurried minutes. Scroll to pour.</p>
+      <div class="brew" aria-live="off">
+        <div class="stats">
+          <div><b id="bT">0:00</b><span>Elapsed</span></div>
+          <div><b>92°</b><span>Water</span></div>
+          <div><b id="bG">0 g</b><span>Poured</span></div>
+          <div><b>3:00</b><span>Target</span></div>
+        </div>
+        <div class="phase"><span>Brewing now</span><span id="bPhase">Bloom</span></div>
+        <div class="bar"><i id="bFill"></i><u style="left:20%"></u><u style="left:80%"></u></div>
+        <div class="bar-l"><span id="l0" class="on">Bloom</span><span id="l1">Pour</span><span id="l2">Drawdown</span><span id="l3">Serve</span></div>
+      </div>
+      <div class="buyrow"><span class="price"><span data-price="v60">85</span><small class="cur">EGP</small></span><button class="add" data-add="v60">Add V60 <span aria-hidden="true">+</span></button></div>
+    </div>
+    <div class="dripart">
+      <svg class="art" id="dripSvg" viewBox="0 0 400 590" role="img" aria-label="A V60 dripper filling a glass carafe">
+        <defs>
+          <clipPath id="carClip"><path d="M172 352 L172 392 C120 410 112 450 112 490 C112 530 140 550 200 550 C260 550 288 530 288 490 C288 450 280 410 228 392 L228 352 Z"/></clipPath>
+          <linearGradient id="gCof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3d1c"/><stop offset="1" stop-color="#2a140a"/></linearGradient>
+          <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d949a"/><stop offset=".5" stop-color="#4b5056"/><stop offset="1" stop-color="#25282c"/></linearGradient>
+          <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+          <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <ellipse cx="200" cy="556" rx="120" ry="12" fill="#000" opacity=".35" filter="url(#blur3)"/>
+        <!-- steam -->
+        <g id="steam" opacity="0" fill="none" stroke="#f6ecda" stroke-width="5" stroke-linecap="round">
+          <path class="wisp" d="M172 214 C160 198 184 188 170 172"/><path class="wisp" d="M202 210 C190 192 214 182 200 164"/><path class="wisp" d="M232 214 C220 198 244 188 230 172"/>
+        </g>
+        <!-- carafe handle -->
+        <path d="M116 428 C60 424 56 508 114 512" stroke="#1f130d" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <!-- carafe body -->
+        <path d="M172 352 L172 392 C120 410 112 450 112 490 C112 530 140 550 200 550 C260 550 288 530 288 490 C288 450 280 410 228 392 L228 352 Z" fill="#fff" fill-opacity=".07"/>
+        <g clip-path="url(#carClip)">
+          <rect id="cf" x="100" y="550" width="200" height="0" fill="url(#gCof)"/>
+          <ellipse id="cfTop" cx="200" cy="550" rx="86" ry="6" fill="#8a5428" opacity="0"/>
+        </g>
+        <path d="M172 352 L172 392 C120 410 112 450 112 490 C112 530 140 550 200 550 C260 550 288 530 288 490 C288 450 280 410 228 392 L228 352 Z" fill="url(#gGlass)" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
+        <g stroke="#fff" stroke-opacity=".55" stroke-width="2"><path d="M124 470 h14"/><path d="M122 490 h18"/><path d="M126 450 h10"/></g>
+        <path d="M130 440 C122 470 124 510 142 530" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+        <!-- drops -->
+        <g id="drops" fill="#4a2814"><circle class="dp a" cx="200" cy="356" r="3.6" opacity="0"/><circle class="dp b" cx="200" cy="356" r="3.2" opacity="0"/></g>
+        <!-- dripper -->
+        <path d="M110 232 L290 232 L250 330 L150 330 Z" fill="url(#gCone)"/>
+        <path d="M128 244 L168 322" stroke="#fff" stroke-opacity=".12" stroke-width="6" stroke-linecap="round"/>
+        <g stroke="#000" stroke-opacity=".35" stroke-width="2"><path d="M150 250 L166 326"/><path d="M200 250 V330"/><path d="M250 250 L234 326"/></g>
+        <rect x="146" y="328" width="108" height="12" rx="5" fill="#120804"/>
+        <rect x="170" y="340" width="60" height="14" rx="4" fill="#1d0f08"/>
+        <ellipse cx="200" cy="232" rx="90" ry="14" fill="#3a2214"/>
+        <ellipse cx="200" cy="232" rx="90" ry="14" fill="none" stroke="#7a5a42" stroke-width="2.5"/>
+        <ellipse id="bed" cx="200" cy="236" rx="78" ry="9" fill="#2a160b"/>
+        <ellipse id="bloom" cx="200" cy="234" rx="70" ry="8" fill="#9b6a3a" opacity="0"/>
+        <g id="bubbles" fill="#d8a56a" opacity="0"><circle cx="170" cy="233" r="4"/><circle cx="188" cy="236" r="3"/><circle cx="212" cy="232" r="4.5"/><circle cx="232" cy="235" r="3"/><circle cx="200" cy="230" r="3"/></g>
+        <!-- kettle + stream -->
+        <path id="stream" d="M190 156 L190 234" stroke="#dbeaf2" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <path id="stream2" d="M190 156 L190 234" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0"/>
+        <g id="kettle" transform="translate(190 154) scale(.8)">
+          <path d="M0 0 C14 -22 34 -44 60 -62" stroke="#3b3f45" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M44 -70 C44 -122 150 -128 160 -84 C168 -52 150 -38 112 -38 C70 -38 44 -46 44 -70Z" fill="url(#gSteel)"/>
+          <ellipse cx="94" cy="-98" rx="28" ry="9" fill="#fff" opacity=".28"/>
+          <circle cx="108" cy="-122" r="7" fill="#1b1d20"/>
+          <path d="M158 -98 C204 -112 208 -58 156 -50" stroke="#1b1d20" stroke-width="11" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 02 OVER ICE ============ -->
+<section class="scene iced" id="iced" data-live data-tone="light" style="--h:300vh">
+  <div class="stage">
+    <div class="left">
+      <svg class="art" id="iceSvg" viewBox="0 0 300 540" role="img" aria-label="An iced caramel latte being built in layers">
+        <defs>
+          <clipPath id="gl"><path d="M76 66 L224 66 L214 476 Q214 492 198 492 L102 492 Q86 492 86 476 Z"/></clipPath>
+          <linearGradient id="gLiq" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="492"><stop offset="0" stop-color="#5c3319"/><stop offset=".22" stop-color="#9a6238"/><stop offset=".55" stop-color="#d9b58a"/><stop offset="1" stop-color="#f3e2c3"/></linearGradient>
+          <linearGradient id="gGl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".2" stop-color="#fff" stop-opacity=".1"/><stop offset=".85" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+          <linearGradient id="gCar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a560e"/><stop offset=".5" stop-color="#e29a32"/><stop offset="1" stop-color="#a85c10"/></linearGradient>
+          <filter id="b4"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <ellipse cx="150" cy="498" rx="100" ry="11" fill="#5a3512" opacity=".3" filter="url(#b4)"/>
+        <path d="M76 66 L224 66 L214 476 Q214 492 198 492 L102 492 Q86 492 86 476 Z" fill="#fff" fill-opacity=".12"/>
+        <g clip-path="url(#gl)">
+          <rect id="liq" x="60" y="492" width="190" height="0" fill="url(#gLiq)"/>
+          <rect id="liqTop" x="60" y="492" width="190" height="5" fill="#fff" opacity="0"/>
+          <!-- ice cubes -->
+          <g id="cubes" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"></g>
+          <!-- caramel ribbon -->
+          <path id="rib1" pathLength="1" d="M92 84 C124 128 94 160 130 200 S102 270 152 312 S128 392 200 448" stroke="url(#gCar)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <path id="rib2" pathLength="1" d="M210 100 C184 150 214 180 176 232 S206 310 164 360 S188 430 120 468" stroke="url(#gCar)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <path d="M96 90 C124 132 98 160 130 200" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round" id="ribHi" opacity="0"/>
+        </g>
+        <!-- espresso stream -->
+        <path id="espStream" d="M150 20 L150 150" stroke="#3b1f0e" stroke-width="9" stroke-linecap="round" opacity="0"/>
+        <path id="carTop" d="M92 150 C120 160 130 144 160 154 C190 164 200 150 214 156 L214 176 C204 196 198 176 188 196 C182 214 172 180 160 192 C150 206 140 182 128 196 C114 210 106 184 92 178Z" fill="url(#gCar)" opacity="0"/>
+        <path d="M76 66 L224 66 L214 476 Q214 492 198 492 L102 492 Q86 492 86 476 Z" fill="url(#gGl)" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/>
+        <ellipse cx="150" cy="66" rx="74" ry="7" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
+        <path d="M92 90 L100 460" stroke="#fff" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="right">
+      <p class="eyebrow"><i>02</i> Over ice</p>
+      <h2 class="h2">Caramel,<br><em class="l">poured slow.</em></h2>
+      <p class="lede">Our signature iced latte, built in layers so every sip tastes a little different from the last.</p>
+      <ol class="ing" id="ing">
+        <li class="on"><b>i.</b><span>House caramel ribbon</span><small>Made daily</small></li>
+        <li><b>ii.</b><span>Double shot of espresso</span><small>36 g</small></li>
+        <li><b>iii.</b><span>Cold milk over clear ice</span><small>4 °C</small></li>
+      </ol>
+      <div class="seg" role="group" aria-label="Size"><button type="button" id="szR" aria-pressed="true">Regular</button><button type="button" id="szL" aria-pressed="false">Large +15</button></div>
+      <div class="buyrow"><span class="price"><span id="icePrice">95</span><small class="cur">EGP</small></span><button class="add" data-add="iced-caramel">Add Iced Caramel <span aria-hidden="true">+</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 VELVET LATTE ============ -->
+<section class="scene latte" id="latte" data-live data-tone="light" style="--h:300vh">
+  <div class="stage"><div class="ghost-w" aria-hidden="true">Poured</div>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow"><i>03</i> Velvet latte</p>
+        <h2 class="h2">Poured,<br><em>not made.</em></h2>
+        <p class="lede">Silky milk folded into a double ristretto, finished with a tulip our baristas pour by hand, every single time.</p>
+        <div class="chips" role="group" aria-label="Milk"><button type="button" data-milk="Whole" aria-pressed="true">Whole milk</button><button type="button" data-milk="Oat" aria-pressed="false">Oat +10</button><button type="button" data-milk="Almond" aria-pressed="false">Almond +10</button></div>
+        <div class="buyrow"><span class="price"><span id="lattePrice">75</span><small class="cur">EGP</small></span><button class="add" data-add="velvet">Add Velvet Latte <span aria-hidden="true">+</span></button><button class="replay" id="replay" type="button">Watch the pour again</button></div>
+      </div>
+      <div class="art-w">
+        <svg class="art" id="latteSvg" viewBox="0 0 400 400" role="img" aria-label="A latte being poured from above, forming a tulip">
+          <defs>
+            <radialGradient id="gSauc" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fbf4e8"/><stop offset="1" stop-color="#e3d3b8"/></radialGradient>
+            <radialGradient id="gCupO" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e8dac2"/></radialGradient>
+            <radialGradient id="gCrema" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#e0a45f"/><stop offset=".6" stop-color="#b9702f"/><stop offset="1" stop-color="#6e3a14"/></radialGradient>
+            <linearGradient id="gStream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8dcc6"/><stop offset=".5" stop-color="#fffdf7"/><stop offset="1" stop-color="#e8dcc6"/></linearGradient>
+            <path id="ht" d="M0 60 C-40 40 -62 8 -42 -20 C-25 -42 0 -26 0 -14 C0 -26 25 -42 42 -20 C62 8 40 40 0 60Z"/>
+            <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+            <filter id="b1"><feGaussianBlur stdDeviation="1.1"/></filter>
+          </defs>
+          <ellipse cx="206" cy="212" rx="188" ry="186" fill="#4a2a10" opacity=".25" filter="url(#b8)"/>
+          <circle cx="200" cy="200" r="190" fill="url(#gSauc)"/>
+          <circle cx="200" cy="200" r="190" fill="none" stroke="#d3c0a0" stroke-width="2"/>
+          <circle cx="200" cy="200" r="168" fill="none" stroke="#d9c8aa" stroke-width="1.5" opacity=".7"/>
+          <path d="M338 168 C384 160 394 238 336 242" stroke="#efe3cd" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <path d="M338 168 C384 160 394 238 336 242" stroke="#d9c8aa" stroke-width="1.5" fill="none" transform="translate(0 -9)"/>
+          <ellipse cx="205" cy="210" rx="152" ry="150" fill="#4a2a10" opacity=".22" filter="url(#b8)"/>
+          <circle cx="200" cy="200" r="150" fill="url(#gCupO)"/>
+          <circle cx="200" cy="200" r="134" fill="#dfd0b6"/>
+          <circle cx="200" cy="200" r="127" fill="#c9b898"/>
+          <circle cx="200" cy="200" r="122" fill="url(#gCrema)"/>
+          <circle cx="200" cy="200" r="122" fill="none" stroke="#f7e4c4" stroke-opacity=".35" stroke-width="3"/>
+          <g id="hearts" fill="#fdf5e8" filter="url(#b1)"></g>
+          <path id="pull" pathLength="1" d="M200 96 C201 150 199 230 200 306" stroke="#7a431b" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" filter="url(#b1)"/>
+          <ellipse cx="150" cy="130" rx="46" ry="14" fill="#fff" opacity=".18" transform="rotate(-35 150 130)"/>
+          <g id="lstream" opacity="0"><rect id="streamR" x="193" y="-10" width="14" height="100" rx="7" fill="url(#gStream)"/><ellipse id="ripple" class="ripple" cx="200" cy="244" rx="26" ry="26" fill="none" stroke="#fff" stroke-width="2"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ MOBILE FIRST: PHONES ============ -->
+<section class="scene phones" id="phones" data-live data-tone="light" style="--h:270vh">
+  <div class="stage"><div class="phwrap wrap">
+    <div class="phcap"><p class="eyebrow"><i>—</i> Mobile first</p><h2 class="h2">Made for<br><em>the thumb.</em></h2><p class="lede">Order from your table or from your sofa. Two taps, one drawer, no app to install.</p></div>
+    <div class="phrow">
+      <div class="phone side" id="phL" aria-hidden="true"><div class="isl"></div>
+        <div class="scr s-bake"><div class="top"><svg viewBox="0 0 120 120"><use href="#i-pastry"/></svg></div>
+          <div class="bot"><small class="kick">05 — From the oven</small><h4>Crisp outside, <em>soft within.</em></h4>
+            <ol><li><span>1</span>27 buttered layers</li><li><span>2</span>Half dipped</li><li><span>3</span>Pulled apart warm</li></ol>
+            <div class="buy"><b><span data-price="croissant">70</span><small class="cur">EGP</small></b><span class="ab">Add Croissant +</span></div></div></div>
+      </div>
+      <div class="phone" id="phMain"><div class="isl"></div>
+        <div class="scr s-drip"><div class="top"><div class="st"><b id="pT">0:00</b><b>92°</b><b>3:00</b></div>
+          <div class="pb"><i id="pF"></i></div><div class="pr"><span>Brewing now</span><span>V60</span></div>
+          <div class="buy"><b><span data-price="v60">85</span><small class="cur">EGP</small></b><span class="ab w">Add V60 +</span></div></div>
+          <div class="bot"><svg viewBox="0 0 120 120"><use href="#i-drip"/></svg></div></div>
+        <div class="scr s-iced"><div class="top"><svg viewBox="0 0 120 120"><use href="#i-glass"/></svg></div>
+          <div class="bot"><small class="kick">03 — Over ice</small><h4>Caramel, <em>poured slow.</em></h4>
+            <p>House caramel, double shot, cold milk over clear ice.</p>
+            <div class="buy"><b><span data-price="iced-caramel">95</span><small class="cur">EGP</small></b><span class="ab">Add Iced Caramel +</span></div></div></div>
+        <div class="scr s-cup"><div class="top"><svg viewBox="0 0 120 120"><use href="#i-cup"/></svg></div>
+          <div class="bot"><small class="kick">04 — Velvet latte</small><h4>Poured, <em>not made.</em></h4>
+            <p>Silky milk folded into a double ristretto, finished by hand.</p>
+            <div class="buy"><b><span data-price="velvet">75</span><small class="cur">EGP</small></b><span class="ab">Add Velvet Latte +</span></div></div></div>
+      </div>
+      <div class="phone side" id="phR" aria-hidden="true"><div class="isl"></div>
+        <div class="scr s-cup"><div class="top"><svg viewBox="0 0 120 120"><use href="#i-cup"/></svg></div>
+          <div class="bot"><small class="kick">04 — Velvet latte</small><h4>Poured, <em>not made.</em></h4>
+            <p>Silky milk folded into a double ristretto.</p>
+            <div class="buy"><b><span data-price="velvet">75</span><small class="cur">EGP</small></b><span class="ab" data-fill="milk">Get milk +10</span></div></div></div>
+      </div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- ============ EVERY SCROLL: FILM GRID ============ -->
+<section class="scene film" id="film" data-live data-tone="light">
+  <div class="stage">
+    <div class="grid3d" id="grid3d" aria-hidden="true"></div>
+    <div class="fade"></div>
+    <div class="cap wrap">
+      <p class="eyebrow"><i>—</i> Every section</p>
+      <h2 class="h2">Every scroll,<br><em>a new film.</em></h2>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu" id="menu" data-tone="light">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">The menu</p><h2 class="h2">Everything we<br><em>pour &amp; bake.</em></h2></div>
+      <div class="chips" id="filters" role="group" aria-label="Filter menu"></div>
+    </div>
+    <div class="items" id="items"></div>
+  </div>
+</section>
+
+<!-- ============ 04 BAKERY ============ -->
+<section class="scene bakery" id="bakery" data-live data-tone="light" style="--h:300vh">
+  <div class="stage"><div class="wrap split">
+    <button class="photo" id="photo" aria-label="Tap to break the croissant open">
+      <svg id="crSvg" viewBox="0 0 520 330" role="img" aria-label="A chocolate-dipped croissant in a paper tray">
+        <defs>
+          <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eab05a"/><stop offset=".5" stop-color="#cf8031"/><stop offset="1" stop-color="#8f4c18"/></linearGradient>
+          <linearGradient id="gChoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3b25"/><stop offset=".5" stop-color="#3b1f12"/><stop offset="1" stop-color="#1f0e07"/></linearGradient>
+          <linearGradient id="gTray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#e6dfd0"/></linearGradient>
+          <linearGradient id="gTrayIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc6b4"/><stop offset="1" stop-color="#f4eee2"/></linearGradient>
+          <pattern id="honey" width="14" height="12" patternUnits="userSpaceOnUse"><rect width="14" height="12" fill="#f4d58e"/><ellipse cx="7" cy="6" rx="5" ry="4" fill="#fbe9b4" stroke="#c88c3b" stroke-width="1.3"/><ellipse cx="0" cy="0" rx="4" ry="3" fill="#fbe9b4" stroke="#c88c3b" stroke-width="1.2"/><ellipse cx="14" cy="12" rx="4" ry="3" fill="#f4d58e" stroke="#c88c3b" stroke-width="1.2"/></pattern>
+          <clipPath id="crL"><rect x="-200" y="-100" width="460" height="560"/></clipPath>
+          <clipPath id="crR"><rect x="260" y="-100" width="460" height="560"/></clipPath>
+          <filter id="b6"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="b2"><feGaussianBlur stdDeviation="1.6"/></filter>
+          <g id="crArt"></g>
+        </defs>
+        <ellipse cx="262" cy="286" rx="220" ry="22" fill="#3a2008" opacity=".35" filter="url(#b6)"/>
+        <!-- tray back -->
+        <path d="M44 122 Q44 112 56 112 H466 Q478 112 478 122 L440 276 Q437 286 426 286 H94 Q83 286 80 276Z" fill="url(#gTrayIn)"/>
+        <path d="M44 122 Q44 112 56 112 H466 Q478 112 478 122 L474 138 H48Z" fill="#fffaf0"/>
+        <g id="crGroup">
+          <g id="crGL"><g clip-path="url(#crL)"><use href="#crArt"/></g><g clip-path="url(#crL)"><ellipse id="faceL" cx="260" cy="175" rx="44" ry="68" fill="url(#honey)" stroke="#a8671f" stroke-width="2" transform="translate(260 0) scale(0 1) translate(-260 0)"/></g></g>
+          <g id="crGR"><g clip-path="url(#crR)"><use href="#crArt"/></g><g clip-path="url(#crR)"><ellipse id="faceR" cx="260" cy="175" rx="44" ry="68" fill="url(#honey)" stroke="#a8671f" stroke-width="2" transform="translate(260 0) scale(0 1) translate(-260 0)"/></g></g>
+          <g id="crumbC" fill="#c98332"></g>
+        </g>
+        <!-- tray front -->
+        <path d="M66 218 H456 L440 276 Q437 286 426 286 H94 Q83 286 80 276Z" fill="url(#gTray)"/>
+        <path d="M66 218 H456" stroke="#cdbfa6" stroke-width="2"/>
+        <text x="261" y="262" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="24" letter-spacing="9" fill="#c9bba2" font-weight="500">AMBRÉ</text>
+      </svg>
+      <span class="tapchip" id="tapchip"><i></i>Tap to break it open</span>
+    </button>
+    <div>
+      <p class="eyebrow"><i>04</i> From the oven</p>
+      <h2 class="h2">Crisp outside,<br><em>soft within.</em></h2>
+      <p class="lede">Baked at six every morning. When they are gone, they are gone.</p>
+      <ol class="steps" id="steps">
+        <li class="on"><span class="n">1</span><div><b>27 buttered layers</b><small>Laminated over three days</small></div></li>
+        <li><span class="n">2</span><div><b>Half dipped</b><small>In 70% dark chocolate</small></div></li>
+        <li><span class="n">3</span><div><b>Pulled apart warm</b><small>Out of the oven every morning</small></div></li>
+      </ol>
+      <div class="buyrow"><span class="price"><span data-price="croissant">70</span><small class="cur">EGP</small></span><button class="add" data-add="croissant">Add Croissant <span aria-hidden="true">+</span></button></div>
+    </div>
+  </div></div>
+</section>
+
+
+<!-- ============ GALLERY (shows only when photos are listed in js/config.js) ============ -->
+<section class="gallery" id="gallery" data-tone="light" hidden>
+  <div class="wrap"><p class="eyebrow">Moments</p><h2 class="h2">A look <em>inside.</em></h2><div class="galgrid" id="galGrid"></div></div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit" id="visit" data-tone="dark">
+  <div class="marq" aria-hidden="true"><div>Small batch<span>·</span>Slow coffee<span>·</span>Poured by hand<span>·</span>Baked at six<span>·</span>Small batch<span>·</span>Slow coffee<span>·</span>Poured by hand<span>·</span>Baked at six<span>·</span></div></div>
+  <div class="wrap">
+    <div class="main">
+      <div class="big" aria-hidden="true">AMBRÉ</div>
+      <div>
+        <p class="eyebrow">Visit</p>
+        <h2 class="h2">Come slow<br>down <em>with us.</em></h2>
+        <div class="info">
+          <div><h4>The atelier</h4><p id="cAddr">12 Corniche El Nile Street<br>Minya, Egypt</p></div>
+          <div><h4>Hours</h4><dl class="hours" id="cHours"><dt>Every day</dt><dd>8:00 – 24:00</dd><dt>Friday</dt><dd>14:00 – 24:00</dd></dl></div>
+          <div><h4>Phone &amp; WhatsApp</h4><p><span data-cfg="phone">01064872534</span><br><a data-cfg-href="wa" href="https://wa.me/201064872534" target="_blank" rel="noopener">Message on WhatsApp</a></p></div>
+          <div><h4>Email</h4><p><a data-cfg="email" href="mailto:ali.ahmed.21101@gmail.com">ali.ahmed.21101@gmail.com</a></p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Hold a table</h3>
+        <p>We keep a few tables back for people who would rather not queue.</p>
+        <form id="resForm" novalidate>
+          <label for="rName">Your name<input id="rName" autocomplete="name" placeholder="Layla" required></label>
+          <div class="row2">
+            <label for="rGuests">Guests<select id="rGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <label for="rTime">Time<select id="rTime"><option>16:00</option><option>17:30</option><option selected>19:00</option><option>20:30</option><option>22:00</option></select></label>
+          </div>
+          <button class="add" id="resBtn" type="submit" style="justify-content:center;padding:16px">Hold my table</button>
+        </form>
+        <p class="note" id="resNote" role="status"></p>
+      </div>
+    </div>
+    <footer><span>© <span data-cfg="year">2026</span> Ambré Coffee Atelier</span><span>Orders are paid at pickup.</span></footer>
+  </div>
+</section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true">
+  <header><h3>Your order</h3><button class="close" id="closeCart" aria-label="Close your order">×</button></header>
+  <div class="dbody" id="dBody"></div>
+  <div class="dfoot" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
