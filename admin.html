@@ -95,6 +95,7 @@ button:disabled{opacity:.4;cursor:default}
     <button data-t="book" aria-pressed="false">Bookings<span class="badge" id="bBook" hidden>0</span></button>
     <button data-t="settings" aria-pressed="false">Shop details</button>
     <button data-t="gallery" aria-pressed="false">Gallery</button>
+    <button data-t="qr" aria-pressed="false">QR menu</button>
   </div>
 
   <section class="panel" id="t-menu">
@@ -125,6 +126,8 @@ button:disabled{opacity:.4;cursor:default}
       <label>Phone<input id="s_phone" inputmode="tel"></label>
       <label>WhatsApp number<input id="s_whatsapp" inputmode="numeric"><span class="hint">Digits only, with country code: 201064872534</span></label>
       <label>Email<input id="s_email" type="email"></label>
+      <label>Facebook page link<input id="s_facebook" inputmode="url" placeholder="https://facebook.com/..."></label>
+      <label>Instagram link<input id="s_instagram" inputmode="url" placeholder="https://instagram.com/..."></label>
       <label>Address (one line per row)<textarea id="s_address"></textarea></label>
       <label>Opening hours<textarea id="s_hours"></textarea><span class="hint">One per line: Label | hours</span></label>
     </div>
@@ -137,11 +140,25 @@ button:disabled{opacity:.4;cursor:default}
     <div class="gal" id="galList"></div>
     <div class="acts"><span class="file"><button type="button">+ Add photos</button><input id="galFiles" type="file" accept="image/*" multiple></span></div>
   </section>
+
+  <section class="panel" id="t-qr" hidden>
+    <h2>QR menu</h2>
+    <p class="sub">Print this code and put it on tables, the counter or the door. Guests scan it and see your live menu on their phone. Prices and photos you change in the Menu tab update there automatically.</p>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:16px">
+      <div id="qrBox" style="background:#fff;padding:14px;border-radius:14px;border:1px solid var(--line);line-height:0"></div>
+      <div>
+        <label>Menu link<input id="qrUrl" readonly></label>
+        <div class="acts"><button class="dark" id="qrDl" type="button">Download PNG</button><button id="qrPrint" type="button">Print table card</button><button id="qrCopy" type="button">Copy link</button></div>
+        <p class="hint" id="qrNote" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </section>
 </div>
 </div>
 <div class="bar" id="status">Loading…</div>
 
 <script src="js/vendor/supabase.js"></script>
+<script src="js/vendor/qrcode.js"></script>
 <script src="js/config.js"></script>
 <script>
 (()=>{
@@ -188,7 +205,7 @@ $('#out').onclick=$('#naOut').onclick=()=>sb.auth.signOut();
 /* ---------- tabs ---------- */
 $$('.tabs button').forEach(b=>b.onclick=()=>{
   $$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  ['menu','orders','book','settings','gallery'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);
+  ['menu','orders','book','settings','gallery','qr'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);
 });
 
 /* ---------- images ---------- */
@@ -284,7 +301,7 @@ $('#addItem').onclick=async()=>{
 };
 
 /* ---------- settings ---------- */
-const SF=['currency','vatPercent','largeExtra','altMilkExtra','phone','whatsapp','email'];
+const SF=['currency','vatPercent','largeExtra','altMilkExtra','phone','whatsapp','email','facebook','instagram'];
 async function loadSettings(){
   const {data}=await sb.from('site_settings').select('data').eq('id',1);const d=(data&&data[0]&&data[0].data)||{};
   SF.forEach(k=>$('#s_'+k).value=d[k]==null?'':d[k]);
@@ -298,6 +315,19 @@ $('#saveSettings').onclick=async()=>{
   $('#settingsSaved').textContent=error?'Not saved':'Saved ✓';status(error?'Save failed: '+error.message:'Shop details saved.');
   setTimeout(()=>$('#settingsSaved').textContent='',2000);
 };
+
+
+/* ---------- QR menu ---------- */
+(()=>{
+  const url=new URL('menu.html',location.href).href;
+  $('#qrUrl').value=url;
+  if(location.protocol==='file:')$('#qrNote').textContent='Note: you opened the admin from your computer. Open it from your published website address so the QR points to the real online menu.';
+  const mk=(px)=>{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),c=document.createElement('canvas'),m=4,cs=Math.floor(px/(n+m*2));c.width=c.height=cs*(n+m*2);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#241811';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*cs,(r+m)*cs,cs,cs);return c};
+  const box=$('#qrBox');const c=mk(240);c.style.cssText='width:240px;height:240px';box.appendChild(c);
+  $('#qrDl').onclick=()=>{const a=document.createElement('a');a.download='ambre-menu-qr.png';a.href=mk(1200).toDataURL('image/png');a.click()};
+  $('#qrCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#qrNote').textContent='Link copied.'}catch(e){$('#qrUrl').select()}};
+  $('#qrPrint').onclick=()=>{const w=window.open('','_blank');if(!w)return;const img=mk(900).toDataURL('image/png');w.document.write('<title>Ambré QR menu</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;font-family:Georgia,serif;text-align:center;color:#241811;background:#f6ecda"><div><div style="font-size:54px;letter-spacing:.2em">AMBRÉ</div><div style="font:600 11px sans-serif;letter-spacing:.4em;color:#b4651a;margin:6px 0 26px">COFFEE ATELIER</div><img src="'+img+'" style="width:340px;height:340px"><div style="font-size:30px;margin-top:22px;font-style:italic">Scan for the menu</div></div><scr'+'ipt>onload=()=>setTimeout(()=>print(),300)</scr'+'ipt></body>');w.document.close()};
+})();
 
 /* ---------- gallery ---------- */
 async function loadGallery(){const {data}=await sb.from('gallery').select('*').order('sort').order('id');gallery=data||[];renderGallery()}

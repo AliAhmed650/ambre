@@ -324,6 +324,8 @@ renderCart();
   $$('[data-cfg="phone"]').forEach(e=>e.textContent=phone);
   $$('[data-cfg-href="wa"]').forEach(e=>{if(wa)e.href='https://wa.me/'+wa;else e.hidden=true});
   $$('[data-cfg="email"]').forEach(e=>{e.textContent=mail;e.href='mailto:'+mail});
+  const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
+  [['fb',safe(CFG.facebook)],['ig',safe(CFG.instagram)]].forEach(([k,u])=>$$('[data-cfg-href="'+k+'"]').forEach(e=>{if(u){e.href=u;e.hidden=false;const b=$('#socialBox');if(b)b.hidden=false}}));
   $$('.cur').forEach(e=>e.textContent=CUR);
   if(CFG.address)$('#cAddr').innerHTML=CFG.address.map(l=>l.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))).join('<br>');
   if(CFG.hours)$('#cHours').innerHTML=CFG.hours.map(h=>`<dt>${h[0]}</dt><dd>${h[1]}</dd>`).join('');

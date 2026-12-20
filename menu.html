@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Menu · Ambré coffee atelier</title>
+<meta name="description" content="The Ambré menu, made for your phone. Scan, browse, order.">
+<meta name="theme-color" content="#f6ecda">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#f6ecda;--card:#fffaf0;--ink:#241811;--muted:#6c5744;--line:rgba(36,24,17,.14);--caramel:#b4651a;--forest:#17372d;--tc:#e9d4ac}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;padding-bottom:max(90px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+header{padding:28px 0 8px;text-align:center}
+header b{display:block;font:500 34px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;padding-left:.18em}
+header small{display:block;font:600 9px sans-serif;letter-spacing:.34em;color:var(--caramel);margin-top:8px}
+header p{margin:14px 0 0;color:var(--muted);font-size:14px}
+.chips{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font:600 14px 'Hanken Grotesk',sans-serif;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fbf3e4;border-color:var(--ink)}
+h2{font:500 28px/1 'Cormorant Garamond',Georgia,serif;margin:26px 0 4px;color:var(--ink)}
+.it{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px}
+.pic{width:92px;height:92px;border-radius:12px;background:var(--tc);display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic svg{width:64px;height:64px}
+.it h3{margin:0;font:500 22px/1.1 'Cormorant Garamond',Georgia,serif}
+.it p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.4}
+.pr{font:500 24px 'Cormorant Garamond',Georgia,serif;white-space:nowrap;text-align:right}
+.pr small{display:block;font:600 9px sans-serif;letter-spacing:.14em;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#17100bee;backdrop-filter:blur(10px);padding:10px max(16px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-bottom,0px))}
+.bar div{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.bar a{flex:1;text-align:center;text-decoration:none;border-radius:999px;padding:13px 10px;font:600 14px 'Hanken Grotesk',sans-serif;color:#f6ecda;border:1px solid #f6ecda55}
+.bar a.main{background:#f6ecda;color:#17100b;border-color:#f6ecda;flex:1.6}
+.bar a[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><b>AMBRÉ</b><small>COFFEE ATELIER</small><p>Our menu. Tap a section, then order online.</p></header>
+  <div class="chips" id="chips" role="group" aria-label="Sections"></div>
+  <main id="list"></main>
+</div>
+<div class="bar"><div>
+  <a class="main" href="index.html#menu">Order online</a>
+  <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+  <a id="tel" href="#" hidden>Call</a>
+</div></div>
+<script src="js/config.js"></script>
+<script>
+(async()=>{
+const C=window.AMBRE||{},sb=C.supabase;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let menu=(C.menu||[]).map(m=>({id:m.id,name:m.name,cat:m.cat,price:m.price,ico:m.ico,img:m.img||'',desc:m.desc||'',tc:m.tc}));
+let cfg={currency:C.currency,phone:C.phone,whatsapp:C.whatsapp};
+if(sb&&sb.url){
+  const H={apikey:sb.key};if(/^eyJ/.test(sb.key))H.Authorization='Bearer '+sb.key;
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),5000);
+  const get=p=>fetch(sb.url+'/rest/v1/'+p,{headers:H,signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  try{
+    const [m,s]=await Promise.all([get('menu_items?select=*&available=eq.true&order=sort.asc,created_at.asc'),get('site_settings?select=data&id=eq.1')]);
+    menu=m.map(x=>({id:x.id,name:x.name,cat:x.cat,price:+x.price,ico:x.ico,img:x.img||'',desc:x.description||''}));
+    if(s[0]&&s[0].data)Object.assign(cfg,s[0].data);
+  }catch(e){}finally{clearTimeout(to)}
+}
+const cur=cfg.currency||'';
+const icons={'i-cup':'<circle cx="58" cy="60" r="47" fill="#f4eadb"/><circle cx="58" cy="60" r="33" fill="#b86e30"/><path d="M58 84C41 77 33 62 40 53C47 45 58 51 58 55C58 51 69 45 76 53C83 62 75 77 58 84Z" fill="#fbf1de"/>','i-glass':'<path d="M36 12H84L79 106Q79 112 72 112H48Q41 112 41 106Z" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width="2"/><path d="M39.5 40H80.5L79 106Q79 110 72 110H48Q41 110 41 106Z" fill="#c58d5c"/>','i-pastry':'<ellipse cx="38" cy="64" rx="13" ry="21" fill="#8a4a1d"/><ellipse cx="60" cy="56" rx="14" ry="23" fill="#d6953f"/><ellipse cx="82" cy="64" rx="13" ry="21" fill="#d6953f"/>','i-drip':'<path d="M30 14H90L76 52H44Z" fill="#2a180f"/><path d="M47 56V68C32 74 28 90 32 108H88C92 90 88 74 73 68V56Z" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width="2"/><path d="M31 92H89L88 108H32Z" fill="#3a2010"/>','i-bean':'<ellipse cx="60" cy="60" rx="46" ry="30" fill="#5a3320" transform="rotate(-24 60 60)"/><path d="M30 80C52 62 70 54 92 38" stroke="#241008" stroke-width="4" fill="none"/>'};
+const cats=[...new Set(menu.map(m=>m.cat))];
+let cur_cat='All';
+const chips=document.getElementById('chips'),list=document.getElementById('list');
+function render(){
+  chips.innerHTML=['All',...cats].map(c=>`<button type="button" aria-pressed="${c===cur_cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const show=cats.filter(c=>cur_cat==='All'||c===cur_cat);
+  list.innerHTML=show.map(c=>`<h2>${esc(c)}</h2>`+menu.filter(m=>m.cat===c).map(m=>`<div class="it"><div class="pic" style="background:${esc(m.tc||'#e9d4ac')}">${m.img?`<img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy">`:`<svg viewBox="0 0 120 120">${icons[m.ico]||icons['i-cup']}</svg>`}</div><div><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p></div><div class="pr">${esc(m.price)}<small>${esc(cur)}</small></div></div>`).join('')).join('')||'<p class="empty">The menu is being updated. Please check back in a moment.</p>';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;cur_cat=b.dataset.c;render();scrollTo({top:0})});
+render();
+const wa=(cfg.whatsapp||'').replace(/\D/g,''),ph=cfg.phone||'';
+if(wa){const a=document.getElementById('wa');a.href='https://wa.me/'+wa;a.hidden=false}
+if(ph){const a=document.getElementById('tel');a.href='tel:'+ph.replace(/[^\d+]/g,'');a.hidden=false}
+})();
+</script>
+</body>
+</html>

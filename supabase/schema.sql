@@ -24,24 +24,38 @@ alter table public.orders enable row level security;
 alter table public.reservations enable row level security;
 alter table public.admins enable row level security;
 
+drop policy if exists "read menu" on public.menu_items;
 create policy "read menu" on public.menu_items for select using (true);
+drop policy if exists "admin menu" on public.menu_items;
 create policy "admin menu" on public.menu_items for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "read settings" on public.site_settings;
 create policy "read settings" on public.site_settings for select using (true);
+drop policy if exists "admin settings" on public.site_settings;
 create policy "admin settings" on public.site_settings for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "read gallery" on public.gallery;
 create policy "read gallery" on public.gallery for select using (true);
+drop policy if exists "admin gallery" on public.gallery;
 create policy "admin gallery" on public.gallery for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "customers place orders" on public.orders;
 create policy "customers place orders" on public.orders for insert with check (true);
+drop policy if exists "admin orders" on public.orders;
 create policy "admin orders" on public.orders for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "customers book" on public.reservations;
 create policy "customers book" on public.reservations for insert with check (true);
+drop policy if exists "admin bookings" on public.reservations;
 create policy "admin bookings" on public.reservations for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin sees admins" on public.admins;
 create policy "admin sees admins" on public.admins for select using (lower(email)=lower(auth.jwt()->>'email'));
 
 insert into storage.buckets(id,name,public) values('menu-images','menu-images',true) on conflict do nothing;
+drop policy if exists "public read images" on storage.objects;
 create policy "public read images" on storage.objects for select using (bucket_id='menu-images');
+drop policy if exists "admin upload images" on storage.objects;
 create policy "admin upload images" on storage.objects for insert with check (bucket_id='menu-images' and public.is_admin());
+drop policy if exists "admin delete images" on storage.objects;
 create policy "admin delete images" on storage.objects for delete using (bucket_id='menu-images' and public.is_admin());
 
-insert into public.admins(email) values ('ali.ahmed.21101@gmail.com') on conflict do nothing;
+insert into public.admins(email) values ('alii.ahmed.21101@gmail.com'),('ali.ahmed.21101@gmail.com') on conflict do nothing;
 insert into public.site_settings(id,data) values (1,'{"currency": "EGP", "vatPercent": 14, "largeExtra": 15, "altMilkExtra": 10, "phone": "01064872534", "whatsapp": "201064872534", "email": "ali.ahmed.21101@gmail.com", "address": ["12 Corniche El Nile Street", "Minya, Egypt"], "hours": [["Every day", "8:00 – 24:00"], ["Friday", "14:00 – 24:00"]]}'::jsonb) on conflict do nothing;
 insert into public.menu_items(id,name,cat,price,ico,img,description,available,sort) values
   ('v60','V60 Pour-over','Coffee',85,'i-drip','','Ethiopia Guji. Jasmine, peach and a clean finish. Brewed to order.',true,10),
