@@ -331,9 +331,16 @@ renderCart();
   if(CFG.hours)$('#cHours').innerHTML=CFG.hours.map(h=>`<dt>${h[0]}</dt><dd>${h[1]}</dd>`).join('');
   $$('[data-cfg="year"]').forEach(e=>e.textContent=new Date().getFullYear());
   const g=CFG.gallery||[];
+  $('#gallery').hidden=false;
   if(g.length){
-    $('#gallery').hidden=false;
-    $('#galGrid').innerHTML=g.map((src,i)=>`<figure class="gfig"><img src="${src}" alt="Ambré photo ${i+1}" loading="lazy"></figure>`).join('');
+    $('#galGrid').innerHTML=g.map((src,i)=>`<figure class="gfig"><img src="${src}" alt="Ambré photo ${i+1}" loading="lazy" data-lb="${i}"></figure>`).join('');
+    const lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.innerHTML='<button type="button" aria-label="Close">×</button><img alt="">';document.body.appendChild(lb);
+    const open=i=>{lb.querySelector('img').src=g[i];lb.hidden=false};
+    $('#galGrid').addEventListener('click',e=>{const im=e.target.closest('img[data-lb]');if(im)open(+im.dataset.lb)});
+    lb.addEventListener('click',()=>{lb.hidden=true});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+  }else{
+    $('#galGrid').innerHTML=Array.from({length:6},()=>'<figure class="gfig soon"><span>Photos coming soon</span></figure>').join('');
   }
 })();
 
